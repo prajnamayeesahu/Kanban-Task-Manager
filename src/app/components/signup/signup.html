@@ -1,0 +1,108 @@
+<div class="signup-container">
+  <div class="signup-card-wrapper">
+    <mat-card class="signup-card">
+      <!-- Header -->
+      <mat-card-header class="signup-header">
+        <div class="header-content">
+          <h1 class="signup-title">Kanban Task Manager</h1>
+          <p class="signup-subtitle">Create your account</p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Get Started Section -->
+        <div class="welcome-section">
+          <h2>Get Started</h2>
+          <p>Create an account to start managing your tasks</p>
+        </div>
+
+        <!-- Demo Banner -->
+        <!-- <div class="demo-banner">
+          <mat-icon>info</mat-icon>
+          <span>Demo Mode: Your account data is stored locally in your browser</span>
+        </div> -->
+
+        <!-- Signup Form -->
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+          <!-- Full Name Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput type="text" formControlName="name" placeholder="John Doe" autocomplete="name">
+            <mat-icon matPrefix>person</mat-icon>
+            @if (signupForm.get('name')?.invalid && signupForm.get('name')?.touched) {
+            <mat-error>
+              {{ getErrorMessage('name') }}
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Email Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="you@example.com" autocomplete="email">
+            <mat-icon matPrefix>email</mat-icon>
+            @if (signupForm.get('email')?.invalid && signupForm.get('email')?.touched) {
+            <mat-error>
+              {{ getErrorMessage('email') }}
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Password Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password"
+              placeholder="At least 8 characters" autocomplete="new-password">
+            <mat-icon matPrefix>lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility('password')"
+              [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (signupForm.get('password')?.invalid && signupForm.get('password')?.touched) {
+            <mat-error>
+              {{ getErrorMessage('password') }}
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Confirm Password Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword"
+              placeholder="Re-enter your password" autocomplete="new-password">
+            <mat-icon matPrefix>lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility('confirmPassword')"
+              [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hideConfirmPassword">
+              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if (signupForm.get('confirmPassword')?.touched) {
+            <mat-error>
+              {{ getErrorMessage('confirmPassword') }}
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Create Account Button -->
+          <button mat-raised-button color="primary" type="submit" class="create-account-button" [disabled]="isLoading">
+            @if (!isLoading) {
+            <mat-icon>person_add</mat-icon>
+            }
+            @if (isLoading) {
+            <mat-spinner diameter="20" class="button-spinner">
+            </mat-spinner>
+            }
+            <span>{{ isLoading ? 'Creating Account...' : 'Create Account' }}</span>
+          </button>
+
+          <!-- Sign In Link -->
+          <div class="form-footer">
+            <p>
+              Already have an account?
+              <a routerLink="/login" class="link">Sign in</a>
+            </p>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

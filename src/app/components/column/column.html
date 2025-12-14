@@ -1,0 +1,116 @@
+<div class="column" [attr.data-column-name]="column.name" [style.border-color]="column.color">
+  <div class="column-header">
+    <div class="column-header-left">
+      @if (isEditingColumnName) {
+      <div class="column-name-edit-container">
+        <input type="text" [(ngModel)]="editedColumnName" (keydown)="onColumnNameKeydown($event)"
+          (blur)="saveColumnName()" (paste)="onColumnNamePaste($event)" class="column-name-input" #columnNameInput
+          maxlength="20" placeholder="Column name" />
+        <div class="char-counter">
+          <span class="char-count" [ngClass]="getColumnNameCharCountClass()">
+            {{ editedColumnName.length }}/20
+          </span>
+          <span class="restriction-hint">Single line only</span>
+        </div>
+      </div>
+      } @else {
+      <div class="column-name-container">
+        <h3>{{ column.name }}</h3>
+        <button class="btn btn-edit" aria-label="Edit column name" (click)="startEditingColumnName()"
+          title="Edit column name">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </div>
+      }
+      <div class="task-count" [style.background-color]="column.color">
+        {{ column.tasks.length || 0 }}
+      </div>
+    </div>
+    <div class="column-header-right">
+      <button class="btn btn-add" aria-label="Add task" (click)="addtasktocolumn()">
+        +
+      </button>
+      <button class="btn btn-delete" aria-label="Delete column" (click)="showDeleteColumnDialog()">
+        ×
+      </button>
+    </div>
+  </div>
+
+  <div class="task-list-scroll-container" cdkScrollable style="overflow-y: auto;">
+    <!-- Existing tasks -->
+    <div class="tasks-container" cdkDropList [id]="columnId" #taskList="cdkDropList" [cdkDropListData]="column.tasks"
+      [cdkDropListConnectedTo]="taskLists" (cdkDropListDropped)="onDrop($event)" [cdkDropListAutoScrollDisabled]="false"
+      [cdkDropListAutoScrollStep]="35">
+
+      @if (column.tasks && column.tasks.length > 0) {
+      @for (task of column.tasks; track task) {
+      <div cdkDrag class="task-drag-wrapper" (cdkDragStarted)="onTaskDragStarted()" [attr.data-task-title]="task.title">
+        <div class="task-drag-placeholder" *cdkDragPlaceholder></div>
+        <app-task-item [task]="task" (editTask)="onEditTask($event)" (deleteTask)="onDeleteTask($event)">
+        </app-task-item>
+      </div>
+      }
+      } @else {
+      <div class="empty-state">
+        <button class="add-task-btn" aria-label="Add Task" (click)="addtasktocolumn()">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="4" fill="var(--bg-tertiary)" />
+            <path d="M12 8v8M8 12h8" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="empty-state-text">
+          <h3>No tasks yet</h3>
+          <p>Add a task to get started</p>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Add Task Modal -->
+  @if (isAddTaskVisible) {
+  <app-add-task [columns]="taskService.getColumns()" [presetStatus]="column.name" (close)="closeAddTask()"
+    (taskAdded)="onTaskAdded($event)">
+  </app-add-task>
+  }
+
+  <!-- Delete Confirmation Dialog for TASK -->
+  @if (isDeleteDialogVisible && taskToDelete) {
+  <div class="delete-dialog-overlay" (click)="cancelDelete()">
+    <div class="delete-dialog" (click)="$event.stopPropagation()">
+      <h3>Delete Task</h3>
+      <p>Are you sure you want to delete "{{ taskToDelete.title }}"?</p>
+      <div class="dialog-actions">
+        <button class="cancel-btn" (click)="cancelDelete()">Cancel</button>
+        <button class="delete-btn" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  <!-- Edit Task Modal -->
+  @if (isEditTaskVisible && editingTask) {
+  <app-edit-task [task]="editingTask" [columns]="taskService.getColumns()" (close)="closeEditTask()"
+    (taskUpdated)="onTaskUpdated($event)">
+  </app-edit-task>
+  }
+
+  <!-- Delete Column Confirmation Dialog -->
+  @if (isDeleteColumnDialogVisible) {
+  <div class="delete-dialog-overlay" (click)="cancelDeleteColumn()">
+    <div class="delete-dialog" (click)="$event.stopPropagation()">
+      <h3>Delete Column</h3>
+      <p>Are you sure you want to delete "{{ column.name }}" column and all its tasks?</p>
+
+      <div class="dialog-actions">
+        <button class="cancel-btn" (click)="cancelDeleteColumn()">
+          Cancel
+        </button>
+        <button class="delete-btn" (click)="confirmColumnDeletion()">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+  }
+</div>

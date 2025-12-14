@@ -1,0 +1,109 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <!-- Main Menu -->
+    @if (!showAddForm && !showRemoveList) {
+    <div class="modal-header">
+      <h2 class="modal-title">Manage Assignees</h2>
+      <button class="close-button" (click)="onClose()" aria-label="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="menu-options">
+      <button class="menu-option-btn" (click)="showAddAssignee()">
+        <mat-icon>person_add</mat-icon>
+        <span>Add Assignee</span>
+        <mat-icon class="arrow-icon">chevron_right</mat-icon>
+      </button>
+
+      <button class="menu-option-btn" (click)="showRemoveAssignee()">
+        <mat-icon>person_remove</mat-icon>
+        <span>Remove Assignee</span>
+        <mat-icon class="arrow-icon">chevron_right</mat-icon>
+      </button>
+    </div>
+
+    <div class="assignee-count">
+      <span>Total Assignees: {{ assignees.length }}</span>
+    </div>
+    }
+
+    <!-- Add Assignee Form -->
+    @if (showAddForm) {
+    <div class="modal-header">
+      <button class="back-button" (click)="backToMenu()" aria-label="Back">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h2 class="modal-title">Add New Assignee</h2>
+      <button class="close-button" (click)="onClose()" aria-label="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="form-content">
+      <div class="form-group">
+        <label for="assignee-name" class="form-label">Assignee Name</label>
+        <input type="text" id="assignee-name" [(ngModel)]="newAssigneeName" placeholder="Enter full name"
+          class="form-input" maxlength="50" (keyup.enter)="addAssignee()" />
+        <div class="char-counter">
+          <span class="char-count" [class.warning]="getCharCount() > 40" [class.danger]="getCharCount() > 45">
+            {{ getCharCount() }}/50
+          </span>
+          <span class="hint">Use full name for better identification</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="cancel-button" (click)="backToMenu()">Cancel</button>
+        <button class="add-button" (click)="addAssignee()" [disabled]="!isNameValid()">
+          <mat-icon>add</mat-icon>
+          Add Assignee
+        </button>
+      </div>
+    </div>
+    }
+
+    <!-- Remove Assignee List -->
+    @if (showRemoveList) {
+    <div class="modal-header">
+      <button class="back-button" (click)="backToMenu()" aria-label="Back">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h2 class="modal-title">Remove Assignee</h2>
+      <button class="close-button" (click)="onClose()" aria-label="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="assignee-list">
+      @if (assignees.length === 0) {
+      <div class="empty-state">
+        <mat-icon>people_outline</mat-icon>
+        <p>No assignees available</p>
+      </div>
+      } @else {
+      @for (assignee of assignees; track assignee.name) {
+      <div class="assignee-item">
+        <div class="assignee-info">
+          <img [src]="assignee.avatar" [alt]="assignee.name" class="assignee-avatar" />
+          <div class="assignee-details">
+            <span class="assignee-name">{{ assignee.name }}</span>
+            @if (isDefaultAssignee(assignee.name)) {
+            <span class="default-badge">Default</span>
+            }
+          </div>
+        </div>
+        <button class="remove-button" (click)="removeAssignee(assignee.name)"
+          [disabled]="isDefaultAssignee(assignee.name)"
+          [title]="isDefaultAssignee(assignee.name) ? 'Cannot remove default assignee' : 'Remove assignee'">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+      }
+      }
+    </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,291 @@
+.board {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  padding: 24px;
+  background: var(--bg-secondary);
+  min-height: calc(100vh - var(--header-height, 90px));
+  overflow-x: scroll;
+  overflow-y: hidden;
+  align-items: flex-start;
+  justify-content: flex-start;
+  scroll-behavior: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable both-edges;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  transition: background 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+  .board {
+    flex-wrap: nowrap;
+    padding: 16px;
+    gap: 16px;
+    margin-top: 100px;
+    justify-content: flex-start;
+  }
+}
+
+:host ::ng-deep app-column {
+  min-width: 300px;
+  max-width: 400px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 997px) {
+  .board {
+    margin-top: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .board {
+    margin-top: 140px !important;
+  }
+
+  :host ::ng-deep app-column {
+    min-width: 280px;
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .board {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  :host ::ng-deep app-column {
+    min-width: 260px;
+    flex: 0 0 260px;
+  }
+}
+
+@media (max-width: 364px) {
+  .board {
+    margin-top: 160px !important;
+  }
+}
+
+.board::-webkit-scrollbar {
+  height: 8px;
+  display: block;
+}
+
+.board::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+  margin: 20px;
+}
+
+.board::-webkit-scrollbar-thumb {
+  background: var(--border-color-dark);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.board::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.board {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color-dark) var(--bg-tertiary);
+}
+
+/* Dark Mode Scrollbar */
+.dark-mode .board::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.dark-mode .board::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark-mode .board::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.dark-mode .board {
+  scrollbar-color: #4b5563 #1a1a1a;
+}
+.empty-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+  color: var(--text-secondary);
+  width: 100%;
+  transition: color 0.3s ease;
+}
+
+.empty-board h2 {
+  margin: 16px 0 8px;
+  font-size: 24px;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.empty-board p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.empty-board svg rect {
+  fill: var(--bg-tertiary);
+  transition: fill 0.3s ease;
+}
+
+.empty-board svg path {
+  stroke: var(--text-primary);
+  transition: stroke 0.3s ease;
+}
+
+.board.cdk-drop-list-dragging {
+  cursor: grabbing;
+  position: relative;
+}
+
+.board.cdk-drop-list-dragging::before {
+  content: '←';
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.board.cdk-drop-list-dragging::after {
+  content: '→';
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(59, 130, 246, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.board.cdk-drop-list-dragging.scroll-left::before {
+  opacity: 1;
+}
+
+.board.cdk-drop-list-dragging.scroll-right::after {
+  opacity: 1;
+}
+
+.columns-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 100%;
+  position: relative;
+  min-width: max-content;
+  width: max-content;
+}
+
+.column-drag-wrapper {
+  cursor: move;
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+  position: relative;
+}
+
+.board.modal-open .columns-container,
+.board.modal-open .column-drag-wrapper,
+.board.modal-open app-column {
+  z-index: 1 !important;
+}
+
+.board.cdk-drop-list-dragging::before,
+.board.cdk-drop-list-dragging::after {
+  z-index: 1000;
+}
+
+.column-drag-placeholder {
+  background: var(--bg-tertiary);
+  border: 2px dashed var(--border-color-dark);
+  border-radius: 12px;
+  min-width: 320px;
+  min-height: 500px;
+  opacity: 0.5;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.cdk-drag-preview {
+  box-shadow: var(--shadow-lg);
+  border-radius: 12px;
+  transform: rotate(5deg);
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.columns-container.cdk-drop-list-dragging .column-drag-wrapper:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.column-drag-wrapper::before {
+  content: '⋮⋮';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.3s ease;
+}
+
+.column-drag-wrapper:hover::before {
+  opacity: 1;
+}
+
+.modal-open,
+.modal-open * {
+  z-index: auto !important;
+}
+
+@keyframes highlightPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+    transform: scale(1.02);
+  }
+}
+
+:host ::ng-deep .highlight-task {
+  animation: highlightPulse 1s ease-in-out 2;
+  border: 2px solid #3b82f6 !important;
+  background: #eff6ff !important;
+}
+
+.dark-mode :host ::ng-deep .highlight-task {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border: 2px solid #60a5fa !important;
+}

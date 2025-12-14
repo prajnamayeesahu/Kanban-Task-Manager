@@ -1,0 +1,56 @@
+<mat-card class="task-card" [attr.data-task-title]="task.title">
+  <mat-card-header>
+    <div mat-card-avatar class="avatar" [class.has-assignee]="hasAssignee()">
+      @if (getAvatarUrl()) {
+      <img [src]="getAvatarUrl()" [alt]="task.assignee" class="avatar-image" />
+      } @else {
+      <div class="avatar-initials" [style.background-color]="getAvatarColor()">
+        {{ getInitials() }}
+      </div>
+      }
+    </div>
+
+    <mat-card-title>{{ task.title }}</mat-card-title>
+    <mat-card-subtitle>
+      <svg class="calendar-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2" />
+        <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" />
+        <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" />
+        <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2" />
+      </svg>
+      {{ task.dueDate }}
+    </mat-card-subtitle>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Task options">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu" class="task-menu">
+      <button mat-menu-item (click)="onEditTask(task)" class="edit-button">
+        <mat-icon>edit_note</mat-icon>
+        <span>Edit task</span>
+      </button>
+      <button mat-menu-item (click)="onDeleteTask(task)" class="delete-button">
+        <mat-icon>delete_outline</mat-icon>
+        <span>Delete task</span>
+      </button>
+    </mat-menu>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="task-description">{{ task.description }}</p>
+    @if (task.priority) {
+    <div class="priority-container">
+      <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+        {{ getPriorityText(task.priority) }}
+      </span>
+    </div>
+    }
+    @if (hasAssignee()) {
+    <div class="assignee-container">
+      <span class="assignee-text">Assigned to: {{ task.assignee }}</span>
+    </div>
+    }
+  </mat-card-content>
+</mat-card>

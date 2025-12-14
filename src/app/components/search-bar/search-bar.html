@@ -1,0 +1,44 @@
+<div class="search-bar-container">
+  <div class="search-input-wrapper">
+    <mat-icon class="search-icon">search</mat-icon>
+
+    @if (selectedDate) {
+    <div class="selected-date-chip-inline">
+      <mat-icon>event</mat-icon>
+      <span>{{ selectedDate | date: 'MMM d, yyyy' }}</span>
+      <button class="chip-close" (click)="removeDateFilter()" type="button">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    } @else {
+    <input #searchInput type="text" class="search-input" [(ngModel)]="searchQuery" (keypress)="onKeyPress($event)"
+      placeholder="Search by column or task..." aria-label="Search" />
+    }
+
+    @if (searchQuery && !selectedDate) {
+    <button class="icon-button clear-button" (click)="onClear()" type="button" aria-label="Clear search">
+      <mat-icon>close</mat-icon>
+    </button>
+    }
+
+    <div class="button-group">
+      <mat-form-field appearance="fill" class="hidden-date-field">
+        <input matInput [matDatepicker]="picker" [(ngModel)]="selectedDate" (dateChange)="onDateSelected($event.value)"
+          readonly>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <button class="icon-button calendar-button" (click)="picker.open()" [class.active]="selectedDate" type="button"
+        aria-label="Select date" #calendarBtn>
+        <mat-icon>calendar_today</mat-icon>
+      </button>
+
+      @if (!selectedDate) {
+      <button class="search-button" (click)="onSearch()" type="button" aria-label="Search">
+        <mat-icon>search</mat-icon>
+        <span>Search</span>
+      </button>
+      }
+    </div>
+  </div>
+</div>

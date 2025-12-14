@@ -1,0 +1,51 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-wrapper" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-section">
+          <h2 class="modal-title">Add New Column</h2>
+          <p class="modal-subtitle">Create a new column to organize your tasks better.</p>
+        </div>
+        <button class="close-button" (click)="onClose()" type="button" aria-label="Close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <form (ngSubmit)="submitColumn()" class="modal-form" #columnForm="ngForm">
+        <div class="form-group">
+          <label for="columnName" class="form-label">Column Name<span class="required-indicator">*</span></label>
+          <div class="column-name-input-container">
+            <input type="text" id="columnName" [(ngModel)]="columnName" name="columnName"
+              placeholder="Enter column name" (keyup.enter)="submitColumn()" (input)="onInput()"
+              (keydown)="onColumnNameKeydown($event)" (paste)="onColumnNamePaste($event)" [class.error]="errorMessage"
+              required class="form-input" maxlength="20" autocomplete="off">
+            <div class="char-counter">
+              <span class="char-count" [ngClass]="getColumnNameCharCountClass()">
+                {{ columnName.length }}/20
+              </span>
+              <span class="restriction-hint">Single line only</span>
+            </div>
+          </div>
+          @if (errorMessage) {
+          <div class="error-message">{{ errorMessage }}</div>
+          }
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button type="button" class="cancel-button" (click)="onClose()">
+            Cancel
+          </button>
+          <button type="submit" class="create-button" [disabled]="!columnName.trim()">
+            Add Column
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

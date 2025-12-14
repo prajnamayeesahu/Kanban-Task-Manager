@@ -1,0 +1,450 @@
+.modal-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: var(--modal-backdrop);
+  z-index: 2147483646 !important;
+  pointer-events: auto !important;
+  transition: background-color 0.3s ease;
+}
+
+.modal-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2147483647 !important;
+  pointer-events: none;
+}
+
+.modal-content {
+  background: var(--modal-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2147483647 !important;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 20px 0 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.modal-title-section {
+  flex: 1;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+  transition: color 0.3s ease;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.close-button:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.modal-form {
+  padding: 0 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.required-indicator {
+  color: #ef4444;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: var(--card-bg);
+}
+
+.title-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.char-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.char-count {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.char-count.normal {
+  color: var(--text-secondary);
+}
+
+.char-count.warning {
+  color: #f59e0b;
+}
+
+.char-count.danger {
+  color: #ef4444;
+}
+
+.restriction-hint {
+  color: var(--text-tertiary);
+  font-style: italic;
+  transition: color 0.3s ease;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.textarea-container {
+  position: relative;
+}
+
+.form-textarea.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.word-counter {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 10px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.word-count {
+  font-weight: 500;
+  background: var(--card-bg);
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.word-count.normal {
+  color: var(--text-secondary);
+}
+
+.word-count.near-limit {
+  color: #f59e0b;
+}
+
+.word-count.over-limit {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.words-over {
+  color: #ef4444;
+  font-size: 9px;
+  margin-top: 2px;
+  font-weight: 500;
+  background: var(--card-bg);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: -4px;
+  padding: 4px 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.date-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.hidden-date-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+::ng-deep .hidden-date-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.date-display {
+  width: 80%;
+  padding: 12px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--input-bg);
+}
+
+.date-display:hover {
+  border-color: var(--border-color-dark);
+}
+
+.date-display:focus-within {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: var(--card-bg);
+}
+
+.date-text {
+  color: var(--text-primary);
+  flex: 1;
+  transition: color 0.3s ease;
+}
+
+.date-text:empty::before {
+  content: 'Select date';
+  color: var(--text-tertiary);
+}
+
+.calendar-icon-material {
+  color: var(--text-secondary);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  transition: color 0.3s ease;
+}
+
+
+::ng-deep .mat-datepicker-content {
+  background-color: var(--modal-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease !important;
+}
+
+::ng-deep .mat-calendar {
+  background-color: var(--modal-bg) !important;
+  border-radius: 16px !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+::ng-deep .mat-calendar-header {
+  background-color: var(--modal-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+::ng-deep .mat-calendar-body-label,
+::ng-deep .mat-calendar-period-button {
+  color: var(--text-primary) !important;
+}
+
+::ng-deep .mat-calendar-table-header th {
+  color: var(--text-secondary) !important;
+}
+
+::ng-deep .mat-calendar-body-cell-content {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+::ng-deep .mat-calendar-body-disabled .mat-calendar-body-cell-content {
+  color: var(--text-tertiary) !important;
+}
+
+::ng-deep
+  .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
+  .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+  background-color: var(--bg-tertiary) !important;
+}
+
+::ng-deep .mat-datepicker-popup {
+  background-color: transparent !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+::ng-deep .mat-datepicker-content-container {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+::ng-deep .cdk-overlay-container {
+  z-index: 2147483648 !important;
+}
+
+::ng-deep .cdk-overlay-pane {
+  z-index: 2147483648 !important;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.cancel-button {
+  padding: 10px 20px;
+  border: 1px solid var(--border-color-dark);
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+  background-color: var(--btn-secondary-hover);
+  border-color: var(--border-color-dark);
+}
+
+.create-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn-primary-bg);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.create-button:hover {
+  background: var(--btn-primary-hover);
+}
+
+.create-button:active {
+  transform: translateY(1px);
+}
+
+.create-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #9ca3af !important;
+}
+
+.create-button:disabled:hover {
+  background: #9ca3af !important;
+  transform: none;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--border-color-dark);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}

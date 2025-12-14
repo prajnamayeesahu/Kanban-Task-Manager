@@ -1,0 +1,110 @@
+<header>
+  <nav>
+    <div class="left">
+      <h1>Kanban Task Manager</h1>
+      @if (currentUser$ | async; as user) {
+        <p>Welcome back, {{ user.name }}!</p>
+      } @else {
+        <p>Welcome to Your Task Management Hub</p>
+      }
+    </div>
+
+    <div class="center">
+      <app-search-bar (search)="onSearch($event)" (clear)="onClearSearch()">
+      </app-search-bar>
+    </div>
+
+    <div class="right">
+      <button class="create-column-btn" (click)="addNewColumn()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Create Column</span>
+      </button>
+      <button class="create-task-btn" (click)="addtasktocolumn()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Create Task</span>
+      </button>
+
+      <button class="theme-toggle-btn" (click)="toggleTheme()"
+        [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+        [title]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (isDarkMode) {
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        } @else {
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        }
+      </button>
+
+      <!-- Assignee Icon -->
+      <button class="profile-icon-container" (click)="openAssigneeManager()" aria-label="Manage Assignees"
+        title="Manage Assignees">
+        <mat-icon class="profile-logo">assignment_ind</mat-icon>
+      </button>
+      
+      <!-- Profile Icon with Dropdown -->
+      @if (currentUser$ | async; as user) {
+        <div class="profile-dropdown-wrapper">
+          <button class="profile-icon-container" (click)="toggleProfileDropdown($event)" 
+            aria-label="User profile menu"
+            title="Profile Menu">
+            <div class="profile-avatar">
+              {{ getUserInitials(user) }}
+            </div>
+          </button>
+
+          <!-- Dropdown Menu -->
+          @if (isProfileDropdownOpen) {
+            <div class="profile-dropdown-menu" (click)="$event.stopPropagation()">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar">
+                  {{ getUserInitials(user) }}
+                </div>
+                <div class="dropdown-user-info">
+                  <h3>{{ user.name }}</h3>
+                  <p>{{ user.email }}</p>
+                </div>
+              </div>
+              
+              <div class="dropdown-divider"></div>
+              
+              <button class="dropdown-item logout-item" (click)="onLogout()">
+                <mat-icon>logout</mat-icon>
+                <span>Logout</span>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <button class="profile-icon-container">
+          <mat-icon class="profile-logo">account_circle</mat-icon>
+        </button>
+      }
+    </div>
+  </nav>
+
+  @if (isAddTaskVisible) {
+  <app-add-task [columns]="columns" (close)="closeAddTask()">
+  </app-add-task>
+  }
+  @if (isAddColumnVisible) {
+  <app-add-column [existingColumns]="columns" (close)="isAddColumnVisible = false"
+    (columnAdded)="onColumnAdded($event)">
+  </app-add-column>
+  }
+  @if (isAssigneeManagerVisible) {
+  <app-assignee-manager (close)="closeAssigneeManager()">
+  </app-assignee-manager>
+  }
+</header>

@@ -1,0 +1,135 @@
+<!-- Modal Backdrop -->
+<div class="modal-backdrop" (click)="onClose()"></div>
+
+<!-- Modal Container -->
+<div class="modal-container">
+  <div class="modal-content">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title-section">
+        <h2 class="modal-title">Create New Task</h2>
+        <p class="modal-subtitle">Fill in the details below to create a new task for your team.</p>
+      </div>
+      <button class="close-button" (click)="onClose()" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <form (ngSubmit)="onSubmit()" class="modal-form">
+      <!-- Title Field -->
+      <div class="form-group">
+        <label for="title" class="form-label">Title<span class="required-indicator">*</span></label>
+        <div class="title-input-container">
+          <input type="text" id="title" [(ngModel)]="title" name="title" placeholder="Enter task title" required
+            class="form-input" maxlength="30" (keydown)="onTitleKeydown($event)" (paste)="onTitlePaste($event)">
+          <div class="char-counter">
+            <span class="char-count" [ngClass]="getTitleCharCountClass()">
+              {{ title.length }}/30
+            </span>
+            <span class="restriction-hint">Single line only</span>
+          </div>
+        </div>
+      </div>
+      <!-- Description Field -->
+      <div class="form-group">
+        <label for="description" class="form-label">Description (Max 50 words)</label>
+        <div class="textarea-container">
+          <textarea id="description" [(ngModel)]="description" name="description" (input)="onDescriptionChange()"
+            placeholder="Enter task description (optional, max 50 words)" rows="3" class="form-textarea"
+            [class.error]="isDescriptionOverLimit()"></textarea>
+          <div class="word-counter">
+            <span class="word-count" [ngClass]="getWordCountClass()">
+              {{ getWordCount() }}/50 words
+            </span>
+            @if (getWordsLeft() < 0) { <span class="words-over">({{ Math.abs(getWordsLeft()) }} over limit)</span>
+              }
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        @if (isDescriptionOverLimit()) {
+        <div class="error-message">
+          Description exceeds 50 words limit. Please reduce by {{ Math.abs(getWordsLeft()) }} words.
+        </div>
+        }
+      </div>
+
+      <!-- Priority and Due Date Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="priority" class="form-label">Priority</label>
+          <select id="priority" [(ngModel)]="priority" name="priority" class="form-select">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dueDate" class="form-label">Due Date</label>
+          <div class="date-input-wrapper">
+            <!-- Hidden Material Datepicker -->
+            <mat-form-field appearance="fill" class="hidden-date-field">
+              <input matInput [matDatepicker]="dueDatePicker" [(ngModel)]="dueDateModel"
+                (dateChange)="onDateChange($event.value)" name="dueDatePicker" readonly>
+              <mat-datepicker #dueDatePicker></mat-datepicker>
+            </mat-form-field>
+
+            <!-- Custom Date Input Display -->
+            <div class="date-display" (click)="dueDatePicker.open()">
+              <span class="date-text">{{ getFormattedDate() || 'Select date' }}</span>
+              <mat-icon class="calendar-icon-material">calendar_today</mat-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignee Field -->
+      <div class="form-group">
+        <label for="assignee" class="form-label">Assignee</label>
+        <select id="assignee" [(ngModel)]="assignee" name="assignee" class="form-select">
+          <option value="Unassigned">Unassigned</option>
+          @for (assigneeOption of avatarService.getAllAssignees(); track assigneeOption.name) {
+          <option [value]="assigneeOption.name">{{ assigneeOption.name }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Status Field -->
+      @if (shouldShowStatusDropdown) {
+      <div class="form-group">
+        <label for="status" class="form-label">
+          Status <span class="required-indicator">*</span>
+        </label>
+        <select id="status" [(ngModel)]="status" name="status" class="form-select" required>
+          <option value="" disabled selected>Select a column</option>
+          @for (column of columns; track column.name) {
+          <option [value]="column.name">{{ column.name }}</option>
+          }
+        </select>
+      </div>
+      }
+      @if (!shouldShowStatusDropdown) {
+      <input type="hidden" [(ngModel)]="status" name="status" />
+      }
+
+      <!-- Action Buttons -->
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="onClose()">
+          Cancel
+        </button>
+        <button type="submit" class="submit-button" [disabled]="!isFormValid()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Add Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,194 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  --bg-primary: #ffffff;
+  --bg-card: #ffffff;
+  --border-primary: #e5e7eb;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+}
+
+.login-card-wrapper {
+  width: 100%;
+  max-width: 480px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-card {
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.login-header {
+  background: var(--bg-card);
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.header-content {
+  width: 100%;
+  text-align: center;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+mat-card-content {
+  padding: 32px;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.welcome-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.welcome-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.demo-banner mat-icon {
+  color: #3b82f6;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.demo-banner span {
+  font-size: 13px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field {
+  margin-bottom: 0 !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: var(--bg-primary);
+}
+
+.sign-in-button {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.button-spinner {
+  display: inline-block;
+}
+
+::ng-deep .button-spinner .mat-mdc-progress-spinner circle {
+  stroke: white;
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.form-footer p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.link {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.back-button {
+  width: 100%;
+  height: 42px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .login-container {
+    padding: 12px;
+  }
+
+  mat-card-content {
+    padding: 24px 20px;
+  }
+
+  .login-header {
+    padding: 24px 20px 20px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
+
+  .welcome-section h2 {
+    font-size: 20px;
+  }
+}

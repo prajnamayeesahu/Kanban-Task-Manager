@@ -1,0 +1,28 @@
+<div class="board" #boardContainer>
+  @if (columns.length > 0) {
+  <div class="columns-container" cdkDropList cdkDropListOrientation="horizontal" [cdkDropListData]="columns"
+    (cdkDropListDropped)="onColumnDrop($event)">
+    @for (column of columns; track column.name) {
+    <div class="column-drag-wrapper" cdkDrag [attr.data-column-name]="column.name"
+      (cdkDragStarted)="onColumnDragStarted($event)" (cdkDragEnded)="onColumnDragEnded($event)"
+      (cdkDragMoved)="onColumnDragMoved($event)">
+      <div class="column-drag-placeholder" *cdkDragPlaceholder></div>
+      <app-column [column]="column" (deleteColumn)="onColumnDeleted($event)">
+      </app-column>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="empty-board">
+    <button class="add-column-btn" aria-label="Add Column"
+      style="background: none; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; margin-bottom: 16px;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="4" fill="#F3F4F6" />
+        <path d="M12 8v8M8 12h8" stroke="#1f2937" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+    <h2>No Columns Yet</h2>
+    <p>Start by adding your first column to organize your tasks</p>
+  </div>
+  }
+</div>
